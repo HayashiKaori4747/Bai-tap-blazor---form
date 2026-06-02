@@ -1,0 +1,149 @@
+.page-wrapper {
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+    padding: 40px 40px 32px 40px;
+    width: 100%;
+    max-width: 580px;
+}
+
+.form-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: #1a1a1a;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.star {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.form-input {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #4169e1;
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.15);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-select-ctrl {
+    appearance: auto;
+    cursor: pointer;
+}
+
+::deep .validation-message {
+    display: block;
+    color: #dc3545;
+    font-size: 0.83rem;
+    margin-top: 4px;
+}
+
+.check-group {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.check-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: #4169e1;
+}
+
+.check-label {
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    cursor: pointer;
+    flex: 1;
+}
+
+::deep .check-error {
+    display: inline;
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-left: 4px;
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background-color: #4169e1;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 4px;
+}
+
+.btn-submit:hover {
+    background-color: #3558c8;
+}
+
+.btn-submit:active {
+    background-color: #2d4db8;
+}
+
+.success-box {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+.success-box h4 {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.success-box p {
+    margin-bottom: 16px;
+}

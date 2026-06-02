@@ -1,0 +1,109 @@
+@page "/contact"
+@rendermode InteractiveServer
+@using BlazorForm1.Models
+
+<PageTitle>Form Liên Hệ Khách Hàng</PageTitle>
+
+<div class="page-wrapper">
+    <div class="form-card">
+        <h2 class="form-title">Form Liên Hệ Khách Hàng</h2>
+
+        @if (daGuiThanhCong)
+        {
+            <!-- Hiển thị thông báo sau khi gửi form thành công -->
+            <div class="success-box">
+                <h4>Gửi Thành Công!</h4>
+                <p>Cảm ơn <strong>@duLieu.FullName</strong>! Chúng tôi sẽ liên hệ với bạn sớm.</p>
+                <button class="btn-submit" @onclick="DatLaiForm">Gửi Lại</button>
+            </div>
+        }
+        else
+        {
+            <EditForm Model="duLieu" OnValidSubmit="XuLyGuiForm">
+                <DataAnnotationsValidator />
+
+                <!-- Họ và Tên -->
+                <div class="form-group">
+                    <label class="form-label">Họ và Tên <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.FullName"
+                               placeholder="Nhập họ và tên của bạn" />
+                    <ValidationMessage For="() => duLieu.FullName" />
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">Email <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.Email"
+                               placeholder="Nhập địa chỉ email" />
+                    <ValidationMessage For="() => duLieu.Email" />
+                </div>
+
+                <!-- Số Điện Thoại -->
+                <div class="form-group">
+                    <label class="form-label">Số Điện Thoại <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.PhoneNumber"
+                               placeholder="Nhập số điện thoại (10-12 chữ số)" />
+                    <ValidationMessage For="() => duLieu.PhoneNumber" />
+                </div>
+
+                <!-- Địa Chỉ (tùy chọn, không bắt buộc) -->
+                <div class="form-group">
+                    <label class="form-label">Địa Chỉ</label>
+                    <InputText class="form-input" @bind-Value="duLieu.Address"
+                               placeholder="Nhập địa chỉ của bạn" />
+                    <ValidationMessage For="() => duLieu.Address" />
+                </div>
+
+                <!-- Nội Dung Tin Nhắn -->
+                <div class="form-group">
+                    <label class="form-label">Nội Dung Tin Nhắn <span class="star">*</span></label>
+                    <InputTextArea class="form-input form-textarea" @bind-Value="duLieu.Message"
+                                   placeholder="Nhập nội dung tin nhắn" />
+                    <ValidationMessage For="() => duLieu.Message" />
+                </div>
+
+                <!-- Chọn Dịch Vụ -->
+                <div class="form-group">
+                    <label class="form-label">Chọn Dịch Vụ <span class="star">*</span></label>
+                    <InputSelect class="form-input form-select-ctrl" @bind-Value="duLieu.SelectedService">
+                        <option value="">Chọn...</option>
+                        <option value="thiet-ke-web">Thiết Kế Website</option>
+                        <option value="ung-dung-di-dong">Phát Triển Ứng Dụng Di Động</option>
+                        <option value="seo">Tư Vấn SEO</option>
+                        <option value="marketing">Marketing Kỹ Thuật Số</option>
+                        <option value="ho-tro">Hỗ Trợ Kỹ Thuật</option>
+                    </InputSelect>
+                    <ValidationMessage For="() => duLieu.SelectedService" />
+                </div>
+
+                <!-- Đồng Ý Điều Khoản -->
+                <div class="form-group check-group">
+                    <InputCheckbox @bind-Value="duLieu.AgreeTerms" id="chkDieuKhoan" />
+                    <label for="chkDieuKhoan" class="check-label">
+                        Tôi đồng ý với điều khoản và chính sách <span class="star">*</span>
+                    </label>
+                    <ValidationMessage For="() => duLieu.AgreeTerms" class="check-error" />
+                </div>
+
+                <button type="submit" class="btn-submit">Gửi</button>
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    private FormLienHeKhachHang duLieu = new();
+
+    private bool daGuiThanhCong = false;
+
+    private void XuLyGuiForm()
+    {
+        daGuiThanhCong = true;
+    }
+
+    private void DatLaiForm()
+    {
+        duLieu = new();
+        daGuiThanhCong = false;
+    }
+}

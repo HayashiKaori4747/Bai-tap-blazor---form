@@ -1,0 +1,126 @@
+@page "/dang-ky"
+@rendermode InteractiveServer
+@using BlazorForm1.Models
+
+<PageTitle>Form Đăng Ký Khóa Học</PageTitle>
+
+<div class="trang-wrapper">
+    <div class="form-card">
+        <h2 class="form-title">Form Đăng Ký Khóa Học</h2>
+
+        @if (daGuiThanhCong)
+        {
+            <!-- Hiển thị thông báo đăng ký thành công -->
+            <div class="success-box">
+                <h4>Đăng Ký Thành Công!</h4>
+                <p>Cảm ơn <strong>@duLieu.FullName</strong>! Chúng tôi sẽ liên hệ xác nhận khóa học sớm nhất.</p>
+                <button class="btn-dangky" @onclick="DatLaiForm">Đăng Ký Lại</button>
+            </div>
+        }
+        else
+        {
+            <EditForm Model="duLieu" OnValidSubmit="XuLyDangKy">
+                <DataAnnotationsValidator />
+
+                <!-- Họ và Tên -->
+                <div class="form-group">
+                    <label class="form-label">Họ và Tên <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.FullName"
+                               placeholder="Nhập họ và tên của bạn" />
+                    <ValidationMessage For="() => duLieu.FullName" />
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">Email <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.Email"
+                               placeholder="Nhập địa chỉ email" />
+                    <ValidationMessage For="() => duLieu.Email" />
+                </div>
+
+                <!-- Số Điện Thoại -->
+                <div class="form-group">
+                    <label class="form-label">Số Điện Thoại <span class="star">*</span></label>
+                    <InputText class="form-input" @bind-Value="duLieu.PhoneNumber"
+                               placeholder="Nhập số điện thoại (10-12 chữ số)" />
+                    <ValidationMessage For="() => duLieu.PhoneNumber" />
+                </div>
+
+                <!-- Chọn Khóa Học -->
+                <div class="form-group">
+                    <label class="form-label">Chọn Khóa Học <span class="star">*</span></label>
+                    <InputSelect class="form-input form-select-ctrl" @bind-Value="duLieu.SelectedCourse">
+                        <option value="">Chọn...</option>
+                        <option value="web-frontend">Lập Trình Web Frontend</option>
+                        <option value="web-backend">Lập Trình Web Backend</option>
+                        <option value="mobile">Lập Trình Mobile React Native</option>
+                        <option value="uiux">UI/UX Design</option>
+                        <option value="data-science">Khoa Học Dữ Liệu</option>
+                        <option value="devops">DevOps & Cloud</option>
+                    </InputSelect>
+                    <ValidationMessage For="() => duLieu.SelectedCourse" />
+                </div>
+
+                <!-- Hình Thức Học (Radio Button) -->
+                <div class="form-group">
+                    <label class="form-label">Hình Thức Học <span class="star">*</span></label>
+                    <div class="radio-group">
+                        <InputRadioGroup @bind-Value="duLieu.HinhThucHoc" Name="hinhthuchoc">
+                            <label class="radio-option">
+                                <InputRadio Value="@("Online")" />
+                                <span>Online</span>
+                            </label>
+                            <label class="radio-option">
+                                <InputRadio Value="@("Offline")" />
+                                <span>Offline</span>
+                            </label>
+                        </InputRadioGroup>
+                    </div>
+                    <ValidationMessage For="() => duLieu.HinhThucHoc" />
+                </div>
+
+                <!-- Ngày Bắt Đầu (Date Picker) -->
+                <div class="form-group">
+                    <label class="form-label">Ngày Bắt Đầu Mong Muốn <span class="star">*</span></label>
+                    <InputDate class="form-input" @bind-Value="duLieu.NgayBatDau" />
+                    <ValidationMessage For="() => duLieu.NgayBatDau" />
+                </div>
+
+                <!-- Bình Luận / Ghi Chú (tùy chọn) -->
+                <div class="form-group">
+                    <label class="form-label">Bình Luận hoặc Ghi Chú</label>
+                    <InputTextArea class="form-input form-textarea" @bind-Value="duLieu.GhiChu"
+                                   placeholder="Nhập thêm thông tin bổ sung (nếu có)" />
+                </div>
+
+                <!-- Đồng Ý Điều Khoản -->
+                <div class="form-group check-group">
+                    <InputCheckbox @bind-Value="duLieu.AgreeTerms" id="chkDieuKhoanDK" />
+                    <label for="chkDieuKhoanDK" class="check-label">
+                        Tôi đồng ý với điều khoản và chính sách <span class="star">*</span>
+                    </label>
+                    <ValidationMessage For="() => duLieu.AgreeTerms" class="check-error" />
+                </div>
+
+                <button type="submit" class="btn-dangky">Đăng Ký</button>
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    private FormDangKyKhoaHoc duLieu = new();
+
+    private bool daGuiThanhCong = false;
+
+    private void XuLyDangKy()
+    {
+        daGuiThanhCong = true;
+    }
+
+    private void DatLaiForm()
+    {
+        duLieu = new();
+        daGuiThanhCong = false;
+    }
+}
